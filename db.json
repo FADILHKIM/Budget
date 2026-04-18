@@ -1,0 +1,18 @@
+{
+  "transactions": [],
+  "settings": {
+    "weeklyExpenseLimit": 0,
+    "goldPricePerGramIdr": 0,
+    "goldPriceUpdatedAt": ""
+  },
+  "assets": {
+    "bankA": 0,
+    "bankB": 0,
+    "bankC": 0,
+    "bankD": 0,
+    "cash": 0,
+    "emasGram": 0,
+    "reksadana": 0,
+    "sbn": 0
+  }
+}

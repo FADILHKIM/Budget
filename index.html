@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal Finance</p>
+        <h1>Budget Monitor</h1>
+        <p>Catat belanja harian dan pantau aset total dalam satu layar HP.</p>
+      </div>
+      <div class="top-chip" id="header-master-total">Rp0</div>
+    </header>
+
+    <section class="hero-grid">
+      <article class="hero-card gradient-income">
+        <span>Masuk Bulan Ini</span>
+        <strong id="hero-income">Rp0</strong>
+      </article>
+      <article class="hero-card gradient-expense">
+        <span>Keluar Bulan Ini</span>
+        <strong id="hero-expense">Rp0</strong>
+      </article>
+      <article class="hero-card gradient-net">
+        <span>Selisih Bulan Ini</span>
+        <strong id="hero-net">Rp0</strong>
+      </article>
+    </section>
+
+    <main>
+      <section id="tab-belanja" class="tab-content active">
+        <h2>Menu Utama Belanja</h2>
+        <form id="expense-form" class="card form-grid">
+          <label>
+            Tanggal
+            <input type="date" id="expense-date" required />
+          </label>
+          <label>
+            Nominal Belanja (Rp)
+            <input type="number" id="expense-amount" min="0" step="1" placeholder="50000" required />
+          </label>
+          <label>
+            Source of Fund
+            <select id="expense-source" required>
+              <option value="mandiri">Bank Mandiri</option>
+              <option value="ocbc">Bank OCBC</option>
+              <option value="permata">Bank Permata</option>
+              <option value="lainnya">Bank Lainnya</option>
+              <option value="cash">Cash</option>
+            </select>
+          </label>
+          <label>
+            Kategori
+            <select id="expense-category" required>
+              <option value="makan">Makan & Minum</option>
+              <option value="transport">Transport</option>
+              <option value="tagihan">Tagihan</option>
+              <option value="belanja">Belanja</option>
+              <option value="hiburan">Hiburan</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </label>
+          <label>
+            Notes Belanja
+            <textarea id="expense-notes" rows="3" placeholder="Contoh: belanja mingguan"></textarea>
+          </label>
+          <button type="submit">Simpan Belanja</button>
+        </form>
+
+        <form id="weekly-budget-form" class="card form-grid">
+          <h3>Target Max Pengeluaran Mingguan</h3>
+          <label>
+            Batas pengeluaran per minggu (Rp)
+            <input type="number" id="weekly-budget-limit" min="0" step="1" placeholder="200000" required />
+          </label>
+          <button type="submit">Simpan Target Mingguan</button>
+          <p id="weekly-budget-status" class="budget-status">Belum ada target mingguan.</p>
+        </form>
+
+        <div class="card quick-summary">
+          <h3>Ringkasan Cepat</h3>
+          <p>Total pengeluaran bulan ini: <strong id="expense-month-total">Rp0</strong></p>
+          <p>Total pemasukan bulan ini: <strong id="income-month-total">Rp0</strong></p>
+          <p>Jumlah transaksi bulan ini: <strong id="month-transaction-count">0 transaksi</strong></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>Riwayat Transaksi</h3>
+            <button id="clear-transactions" class="danger" type="button">Hapus Semua</button>
+          </div>
+          <ul id="transaction-list" class="transaction-list"></ul>
+        </div>
+      </section>
+
+      <section id="tab-aset" class="tab-content">
+        <h2>Aset (Bank, Investasi, Cash)</h2>
+        <div class="card stat-grid">
+          <h3>Tabungan Bank</h3>
+          <div class="stat-item"><span>Bank Mandiri</span><strong id="aset-bank-a">Rp0</strong></div>
+          <div class="stat-item"><span>Bank OCBC</span><strong id="aset-bank-b">Rp0</strong></div>
+          <div class="stat-item"><span>Bank Permata</span><strong id="aset-bank-c">Rp0</strong></div>
+          <div class="stat-item"><span>Bank Lainnya</span><strong id="aset-bank-d">Rp0</strong></div>
+          <div class="stat-item highlight"><span>Total Bank</span><strong id="aset-bank-total">Rp0</strong></div>
+        </div>
+
+        <div class="card stat-grid">
+          <h3>Investasi</h3>
+          <div class="stat-item"><span>Emas (Gram)</span><strong id="aset-emas-gram">0 gr</strong></div>
+          <div class="stat-item"><span>Harga Emas / Gram</span><strong id="gold-price-info">-</strong></div>
+          <div class="stat-item"><span>Nilai Emas</span><strong id="aset-emas-value">Rp0</strong></div>
+          <div class="stat-item"><span>Reksadana</span><strong id="aset-reksadana">Rp0</strong></div>
+          <div class="stat-item"><span>SBN</span><strong id="aset-sbn">Rp0</strong></div>
+          <div class="stat-item highlight"><span>Total Investasi</span><strong id="aset-invest-total">Rp0</strong></div>
+        </div>
+
+        <div class="card stat-grid">
+          <h3>Lainnya</h3>
+          <div class="stat-item"><span>Cash</span><strong id="aset-cash">Rp0</strong></div>
+        </div>
+      </section>
+
+      <section id="tab-master" class="tab-content">
+        <h2>Master Uang (Keseluruhan)</h2>
+        <div class="card stat-grid">
+          <div class="stat-item">
+            <span>Total Bank (Mandiri+OCBC+Permata+Lainnya)</span>
+            <strong id="total-bank">Rp0</strong>
+          </div>
+          <div class="stat-item">
+            <span>Total Investasi (Emas+Reksadana+SBN)</span>
+            <strong id="total-investasi">Rp0</strong>
+          </div>
+          <div class="stat-item">
+            <span>Cash</span>
+            <strong id="total-cash">Rp0</strong>
+          </div>
+          <div class="stat-item highlight">
+            <span>Master Uang</span>
+            <strong id="total-master">Rp0</strong>
+          </div>
+          <div class="stat-item" id="weekly-remaining-card">
+            <span>Sisa Uang Belanja Mingguan</span>
+            <strong id="weekly-remaining">Rp0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-laporan" class="tab-content">
+        <h2>Laporan Uang Masuk & Keluar</h2>
+        <div class="card filter-row">
+          <label>
+            Periode
+            <select id="report-period">
+              <option value="week">Minggu ini</option>
+              <option value="month">Bulan ini</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card stat-grid">
+          <div class="stat-item">
+            <span>Uang Masuk</span>
+            <strong id="report-income">Rp0</strong>
+          </div>
+          <div class="stat-item">
+            <span>Uang Keluar</span>
+            <strong id="report-expense">Rp0</strong>
+          </div>
+          <div class="stat-item highlight">
+            <span>Selisih</span>
+            <strong id="report-balance">Rp0</strong>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-wrap">
+            <svg id="report-pie" viewBox="0 0 120 120" aria-label="Pie chart laporan"></svg>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="dot dot-income"></span>
+              <span>Masuk</span>
+              <strong id="legend-income">Rp0</strong>
+            </div>
+            <div class="legend-item">
+              <span class="dot dot-expense"></span>
+              <span>Keluar</span>
+              <strong id="legend-expense">Rp0</strong>
+            </div>
+          </div>
+        </div>
+
+        <form id="income-form" class="card form-grid">
+          <h3>Tambah Uang Masuk</h3>
+          <label>
+            Tanggal
+            <input type="date" id="income-date" required />
+          </label>
+          <label>
+            Nominal Masuk (Rp)
+            <input type="number" id="income-amount" min="0" step="1" required />
+          </label>
+          <label>
+            Uang Masuk ke
+            <select id="income-destination" required>
+              <option value="mandiri">Bank Mandiri</option>
+              <option value="ocbc">Bank OCBC</option>
+              <option value="permata">Bank Permata</option>
+              <option value="lainnya">Bank Lainnya</option>
+              <option value="cash">Cash</option>
+            </select>
+          </label>
+          <label>
+            Kategori
+            <select id="income-category" required>
+              <option value="gaji">Gaji</option>
+              <option value="bonus">Bonus</option>
+              <option value="usaha">Usaha</option>
+              <option value="investasi">Hasil Investasi</option>
+              <option value="hadiah">Hadiah</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </label>
+          <label>
+            Notes
+            <textarea id="income-notes" rows="2" placeholder="Contoh: gaji / bonus"></textarea>
+          </label>
+          <button type="submit">Simpan Uang Masuk</button>
+        </form>
+
+        <form id="balance-form" class="card form-grid">
+          <h3>Update Saldo Bank & Cash</h3>
+          <label>Bank Mandiri <input type="number" min="0" step="1" id="balance-bank-a" required /></label>
+          <label>Bank OCBC <input type="number" min="0" step="1" id="balance-bank-b" required /></label>
+          <label>Bank Permata <input type="number" min="0" step="1" id="balance-bank-c" required /></label>
+          <label>Bank Lainnya <input type="number" min="0" step="1" id="balance-bank-d" required /></label>
+          <label>Cash <input type="number" min="0" step="1" id="balance-cash" required /></label>
+          <button type="submit">Simpan Saldo</button>
+        </form>
+
+        <form id="investment-form" class="card form-grid">
+          <h3>Update Investasi</h3>
+          <label>Emas (gram) <input type="number" min="0" step="0.01" id="inv-emas-gram" required /></label>
+          <label>Reksadana (Rp) <input type="number" min="0" step="1" id="inv-reksadana" required /></label>
+          <label>SBN (Rp) <input type="number" min="0" step="1" id="inv-sbn" required /></label>
+          <div class="gold-live-row">
+            <small id="gold-price-live">Harga emas belum tersedia.</small>
+            <button type="button" id="refresh-gold-price" class="secondary">Refresh Harga Emas</button>
+          </div>
+          <button type="submit">Simpan Investasi</button>
+        </form>
+      </section>
+
+      <section id="tab-pertumbuhan" class="tab-content">
+        <h2>Grafik Pertumbuhan Bulanan</h2>
+
+        <div class="card growth-card">
+          <h3>Grafik Pemasukan Bulanan</h3>
+          <svg id="growth-income-chart" class="growth-svg" viewBox="0 0 320 180" preserveAspectRatio="none" aria-label="Grafik pemasukan bulanan"></svg>
+          <p id="growth-income-caption" class="growth-caption">Belum ada data pemasukan.</p>
+        </div>
+
+        <div class="card growth-card">
+          <h3>Grafik Pengeluaran Bulanan</h3>
+          <svg id="growth-expense-chart" class="growth-svg" viewBox="0 0 320 180" preserveAspectRatio="none" aria-label="Grafik pengeluaran bulanan"></svg>
+          <p id="growth-expense-caption" class="growth-caption">Belum ada data pengeluaran.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-nav">
+      <button class="nav-btn active" data-tab="belanja">Belanja</button>
+      <button class="nav-btn" data-tab="aset">Aset</button>
+      <button class="nav-btn" data-tab="master">Master</button>
+      <button class="nav-btn" data-tab="laporan">Laporan</button>
+      <button class="nav-btn" data-tab="pertumbuhan">Growth</button>
+    </footer>
+
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
